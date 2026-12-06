@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookshop Purchase Checker</title>
+</head>
+<body>
+    <script>
+        let purchaseAmounts =[10, -4, 13,20,40,41,50,0];
+        
+        
+        let finalPayableAmounts = [];
+        let validCount = 0;
+        let invalidCount = 0;
+        let totalBeforeDiscount = 0;
+        let totalDiscountAmount = 0;
+        let totalPayable = 0;
+
+        
+        for (let amount of purchaseAmounts) {
+            
+            if (amount === 0) {
+                break; 
+            }
+            
+            if (amount === 13) {
+                console.log("Purchase held for manual review");
+                continue; 
+            }
+
+            
+            if (amount > 0 && amount <= 50) {
+                
+                
+                let discount = 0;
+                if (amount > 40) {
+                    discount = 0; 
+                } else if (amount >= 20) {
+                    discount = amount * 0.10; 
+                } else if (amount >= 10) {
+                    discount = amount * 0.05; 
+                } else {
+                    discount = 0; 
+                }
+
+                let finalPayable = amount - discount;
+
+                finalPayableAmounts.push(finalPayable);
+                validCount++;
+                totalBeforeDiscount = totalBeforeDiscount + amount;
+                totalDiscountAmount = totalDiscountAmount + discount;
+                totalPayable = totalPayable + finalPayable;
+
+                console.log("Amount $" + amount + ": Valid purchase. Discount: $" + discount + ", Final: $" + finalPayable);
+            } else {
+                invalidCount++;
+                console.log("Invalid purchase");
+            }
+        }
+        console.log("Number of Valid Purchases:   " + validCount);
+        console.log("Number of Invalid Purchases: " + invalidCount);
+        console.log("Total Before Discounts:     $" + totalBeforeDiscount);
+        console.log("Total Discount Applied:     $" + totalDiscountAmount);
+        console.log("Total Amount Payable:       $" + totalPayable);
+        console.log("Final Payable Array:        ", finalPayableAmounts);
+       
+
+    </script>
+</body>
+</html>
